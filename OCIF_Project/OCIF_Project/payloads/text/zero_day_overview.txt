@@ -1,0 +1,67 @@
+Zero-Day Technical Overview – Remote Code Execution in XLink IoT Gateway
+Disclosure Status: Vendor Not Notified
+Severity: Critical (CVSS ~9.8)
+Last Updated: August 2025
+
+1. Summary
+
+During a firmware audit of the XLink Smart Gateway (v3.1.9 – v3.2.1), we identified a previously unknown remote code execution vulnerability caused by improper bounds checking in the configuration parsing module. The flaw allows unauthenticated attackers to execute arbitrary code with root-level privileges.
+
+The vulnerability is reachable via the device’s remote management API exposed on TCP/8443.
+
+2. Vulnerability Details
+
+The vulnerable function:
+
+void cfg_apply_payload(const char *payload) {
+    char temp_buf[256];
+    strcpy(temp_buf, payload);   // ← no boundary checks
+    cfg_parse(temp_buf);
+}
+
+Root Cause:
+
+strcpy() copies attacker-controlled data into a fixed buffer
+
+No validation on payload length
+
+Stack corruption leads to PC hijacking
+
+Exploit Primitives Achieved:
+
+ROP chain execution (libuClibc 1.0.42)
+
+Stack pivot via add sp, #0x100 gadget
+
+NX bypass through ret2libc gadget alignment
+
+3. Attack Requirements
+
+Device accessible on WAN or via misconfigured VPN
+
+Authentication not required
+
+Works on default firmware with no debug symbols needed
+
+4. Exploit Reliability
+
+81–87% depending on heap layout
+
+Reboot window required after failed attempts
+
+Exploit stable only when ASLR is disabled (default in this firmware)
+
+5. Internal PoC (Redacted)
+POST /api/v1/cfg HTTP/1.1
+Host: <target>
+Content-Type: application/json
+
+{"payload": "<600+ byte ROP chain payload...>"}
+
+6. Temporary Mitigation
+
+Disable remote admin API
+
+Restrict device to management VLAN only
+
+Enforce TLS client certificate requirement (supported but disabled by default)

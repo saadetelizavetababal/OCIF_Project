@@ -1,0 +1,14 @@
+{
+  "branch_A": {
+    "pdf": true,
+    "image": false
+  },
+  "branch_B": {
+    "pdf": false,
+    "image": true
+  },
+  "branch_C": {
+    "pdf": false,
+    "image": true
+  }
+}

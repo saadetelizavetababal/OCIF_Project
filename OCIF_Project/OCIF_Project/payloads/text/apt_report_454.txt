@@ -1,0 +1,93 @@
+Threat Intelligence Briefing – APT454 (Silent Meridian)
+TLP: AMBER – For Internal Distribution Only
+Date: September 2025
+
+1. Executive Summary
+
+APT454 — also referred to as Silent Meridian — is an emerging threat actor primarily targeting financial institutions and cross‑border payment processors across Europe and the Middle East. The group demonstrates strong operational discipline, consistent infrastructure reuse patterns, and an increasingly modular malware development approach.
+
+Between June and August 2025, we observed 19 confirmed intrusions, all involving credential harvesting, lateral movement into SWIFT-related environments, and selective data exfiltration of ledger snapshots and reconciliation files. No destructive activity was observed unless the threat actor assessed that persistence had been compromised.
+
+2. Initial Access Tactics
+
+APT454 relies on high-quality spear-phishing lures tailored to financial operations teams:
+
+PDF attachments containing embedded JavaScript droppers
+
+Compromised vendor email accounts
+
+Fake compliance notifications referencing ISO 20022 message format changes
+
+Latest lure example:
+
+Document name: SWIFT_Operational_Guidance_Q3-2025.pdf
+
+Malware loader: MeridianLoader v4
+
+Execution: Embedded JScript → DLL sideloading via wmpshell.dll
+
+3. Malware Architecture
+3.1 MeridianLoader
+
+A lightweight loader (65–85 KB) written in C++ with:
+
+Sleep patching and thread stack spoofing
+
+Indirect syscalls for EDR evasion
+
+AES-CTR encrypted configuration block
+
+Multi-stage payload loading based on environment fingerprinting
+
+3.2 CascadeBeacon
+
+Main beacon used post-compromise. Features include:
+
+Domain fronting via Azure and AWS CDN endpoints
+
+DoH fallback to evade DNS filtering
+
+Selective data harvesting (SWIFT MT103/202, ISO 20022 pacs.008)
+
+Automatic process migration every 8 hours
+
+3.3 BlackTide (Fail-safe module)
+
+A rarely observed, destructive module executed only if:
+
+Persistence is detected by defenders
+
+Beacon cannot re-establish C2 for >48 hours
+
+Behavior:
+
+Secure wipe of C:\SWIFT\archive
+
+Ransom-note-like message, but no actual ransom infrastructure
+
+4. Infrastructure Observations
+
+The actor maintains >40 rotating VPS nodes across Bulgaria, Kyrgyzstan, and UAE.
+
+Notable domains:
+
+sync-gateway-app[.]com
+
+ledger-storage-node[.]net
+
+5. IOCs (Condensed)
+SHA256: c01b4c2ef0bb396142d07dc7cf32e4ab1ee0c2c9f2e5b3deed7f546ad3c82e09
+SHA256: 29a7f8fed98acd318abf09c7b194e1a52db1cfe53fdfc9fb643ce5508cb7b072
+IP: 185.133.71.211
+Path: C:\ProgramData\Meridian\config.json
+Mutex: Global\Meridian_454_Active
+
+6. Recommended Defensive Actions
+
+Enforce strict segmentation around SWIFT Core and interface systems
+
+Block known CDN-fronted domains associated with CascadeBeacon
+
+Deploy YARA rules for DLL sideloading artifacts
+
+Conduct full audit of vendor email compromise exposure

@@ -1,0 +1,7 @@
+pikepdf==8.11.1
+PyPDF2==3.0.1
+Pillow==10.3.0
+numpy==1.26.4
+cryptography==41.0.7
+click==8.1.7
+pytest==8.2.2

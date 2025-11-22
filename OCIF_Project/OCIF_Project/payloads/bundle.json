@@ -1,0 +1,56 @@
+
+{
+  "branch_A": {
+    "texts": {
+      "apt_report": "payloads/text/apt_report_454.txt",
+      "pentest_hashes": "payloads/text/pentest_hashes.txt",
+      "zero_day_overview": "payloads/text/zero_day_overview.txt"
+    },
+    "images": {
+      "network_topology": "payloads/images/network_topology.png",
+      "kill_chain": "payloads/images/kill_chain_diagram.png",
+      "siem_alert": "payloads/images/siem_alert.png"
+    },
+    "bins": {
+      "ioc": "payloads/binaries/ioc.json",
+      "malware_signature": "payloads/binaries/malware_signature.bin",
+      "vpn_config": "payloads/binaries/vpn_config.ovpn"
+    }
+  },
+
+  "branch_B": {
+    "texts": {
+      "apt_report": "payloads/text/apt_report_454.txt",
+      "pentest_hashes": "payloads/text/pentest_hashes.txt",
+      "zero_day_overview": "payloads/text/zero_day_overview.txt"
+    },
+    "images": {
+      "network_topology": "payloads/images/network_topology.png",
+      "kill_chain": "payloads/images/kill_chain_diagram.png",
+      "siem_alert": "payloads/images/siem_alert.png"
+    },
+    "bins": {
+      "ioc": "payloads/binaries/ioc.json",
+      "malware_signature": "payloads/binaries/malware_signature.bin",
+      "vpn_config": "payloads/binaries/vpn_config.ovpn"
+    }
+  },
+
+  "branch_C": {
+    "texts": {
+      "apt_report": "payloads/text/apt_report_454.txt",
+      "pentest_hashes": "payloads/text/pentest_hashes.txt",
+      "zero_day_overview": "payloads/text/zero_day_overview.txt"
+    },
+    "images": {
+      "network_topology": "payloads/images/network_topology.png",
+      "kill_chain": "payloads/images/kill_chain_diagram.png",
+      "siem_alert": "payloads/images/siem_alert.png"
+    },
+    "bins": {
+      "ioc": "payloads/binaries/ioc.json",
+      "malware_signature": "payloads/binaries/malware_signature.bin",
+      "vpn_config": "payloads/binaries/vpn_config.ovpn"
+    }
+  }
+}
